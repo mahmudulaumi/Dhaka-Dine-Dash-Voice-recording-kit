@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><title>Dhaka Dine & Dash · ভয়েস রেকর্ডিং কিট</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7e6;--tx:#2a123f;--mu:#6b4a82;--card:#fff;--bd:#e0c9a6;--ac:#d9480f;--ok:#2f9e44;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c0b2e;--tx:#fff;--mu:#d9b8e8;--card:#2d1247;--bd:#5a2a86;--ac:#fcd34d;--ok:#8ce99a}}
+:root[data-theme="dark"]{--bg:#1c0b2e;--tx:#fff;--mu:#d9b8e8;--card:#2d1247;--bd:#5a2a86;--ac:#fcd34d;--ok:#8ce99a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:"Baloo Da 2","Noto Sans Bengali",system-ui,sans-serif;line-height:1.25}
+main{max-width:620px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:28px;margin:6px 0 2px}h1 small{display:block;font-size:14px;color:var(--mu);font-weight:500}
+p{margin:6px 0}.mu{color:var(--mu);font-size:14px}
+.btn{font:inherit;font-weight:700;font-size:18px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:10px 14px;cursor:pointer}
+.btn.main{background:var(--ac);color:#2a123f;border-color:var(--ac)}.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.row .btn{padding:12px 4px;font-size:16px}.row .btn small{display:block;font-weight:500;font-size:12px;color:var(--mu)}
+.row .btn.on{outline:3px solid var(--ac)}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:12px;margin:10px 0}.card.done{border-color:var(--ok)}
+.tag{display:inline-block;font-size:12px;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:0 8px}
+.t{font-size:22px;font-weight:700;margin:6px 0 2px}.e{font-size:13px;color:var(--mu)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.ctl .btn{padding:8px 12px;font-size:16px}
+.rec{background:#e03131;color:#fff;border-color:#e03131}
+audio{height:34px;max-width:100%}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.msg{margin:8px 0;font-weight:700}.err{color:#e03131}
+label.c{display:flex;gap:8px;align-items:flex-start;margin:10px 0}input[type=text]{width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:17px}
+#work{display:none}
+</style></head><body><main>
+<h1>ভয়েস রেকর্ডিং কিট<small>Dhaka Dine &amp; Dash · Voice recording kit</small></h1>
+<p>গেমের ফাইটাররা যেন সত্যিকারের আঞ্চলিক ভাষায় কথা বলে, তাই আপনার গলার সাহায্য চাই। নিজের এলাকার মতো করে, জোরে, মজা করে বলুন।</p>
+<p class="mu">Fighters should sound like real people from your area. Record each line in your own natural accent, loud and playful. Takes about 5 minutes.</p>
+<p><b>১) আপনার এলাকা বেছে নিন · Pick your accent</b></p>
+<div class="row" id="pk"></div>
+<div id="work">
+ <label class="c"><input type="checkbox" id="cs"><span>আমি নিজের ইচ্ছায় এই রেকর্ডিং দিচ্ছি এবং Dhaka Dine &amp; Dash গেমে এটি ব্যবহারের অনুমতি দিচ্ছি।<br><small class="mu">I give these recordings willingly and allow them to be used in the Dhaka Dine &amp; Dash game.</small></span></label>
+ <input type="text" id="nm" maxlength="40" placeholder="নাম (ক্রেডিটের জন্য, ঐচ্ছিক) · Name for credit (optional)">
+ <p><b>২) প্রতিটি লাইন রেকর্ড করুন · Record each line</b></p>
+ <p class="mu">বাক্যটা আপনার এলাকার মতো করে বদলে নিতে পারেন। প্রতিটি ৩–৫ সেকেন্ড, নিজে থেকে ৭ সেকেন্ডে থামবে। শান্ত জায়গায় বলুন।<br>Feel free to change the words to how you would really say it. 3 to 5 seconds each; it stops by itself at 7 seconds.</p>
+ <div class="bar"><i id="pr"></i></div><p class="mu" id="cnt"></p>
+ <div id="ls"></div>
+ <p><b>৩) পাঠিয়ে দিন · Send them</b></p>
+ <div class="ctl"><button class="btn main" id="snd" disabled>সব পাঠান (শেয়ার)<br><small>Share all</small></button><button class="btn" id="zp" disabled>ZIP সেভ করুন<br><small>Save as ZIP</small></button></div>
+ <p class="msg" id="ms"></p>
+ <p class="mu">শেয়ার মেনুতে হোয়াটসঅ্যাপ বা মেসেঞ্জার বেছে ফাইলগুলো পাঠিয়ে দিন। শেয়ার না চললে ZIP সেভ করে সেটি পাঠান। পাঠানোর আগে পাতাটি বন্ধ করবেন না।<br>Pick WhatsApp or Messenger in the share menu. If sharing does not work, save the ZIP and send that. Do not close this page before sending.</p>
+</div>
+</main>
+<script>
+const KIND={"taunt": ["ডায়ালগ", "Taunt"], "atk": ["মার দেওয়ার সময় চিৎকার", "Attack shout"], "hurt": ["মার খেলে", "Hurt cry"], "big": ["জোর মার খেলে", "Big-hit scream"], "blk": ["ঠেকানোর সময়", "Block"], "sp": ["বিশেষ মার", "Special move"], "ko": ["হেরে গেলে", "Knocked out"]},DATA={"dh": {"bn": "ঢাকাইয়া", "en": "Dhakaiya", "lines": [{"k": "taunt", "t": "আজকে তোরে মুরগির ভর্তা বানামু!", "e": "Today I’ll make chicken bhorta out of you!"}, {"k": "taunt", "t": "তোর খায়নের সানডে মানডে ক্লোজ কইরা দিমু!", "e": "I’ll close your eating, Sunday and Monday both!"}, {"k": "taunt", "t": "ম্যাগনা খায়ন কি তোরে বাপে দিবো?", "e": "Think your dad will hand you free food?"}, {"k": "taunt", "t": "কী কইলি? আবার কইয়া দেখ!", "e": "What did you say? Say it again!"}, {"k": "taunt", "t": "আইজকা তোর বিরিয়ানিতে আলু নাই!", "e": "No potato in your biryani today!"}, {"k": "atk", "t": "হুঁ!", "e": ""}, {"k": "atk", "t": "নে!", "e": ""}, {"k": "atk", "t": "ধর!", "e": ""}, {"k": "hurt", "t": "আউ!", "e": ""}, {"k": "hurt", "t": "উফ!", "e": ""}, {"k": "hurt", "t": "আহ!", "e": ""}, {"k": "big", "t": "ওরে বাবা!", "e": ""}, {"k": "big", "t": "মাগো!", "e": ""}, {"k": "blk", "t": "না না!", "e": ""}, {"k": "sp", "t": "এইবার দেখ!", "e": ""}, {"k": "ko", "t": "আর পারি না!", "e": ""}]}, "br": {"bn": "বরিশাইল্লা", "en": "Barishailla", "lines": [{"k": "taunt", "t": "ইডা কিডা ভাই? আইজ তোমারে ভর্তা করুম!", "e": "Who’s this guy? Today I’ll make bhorta of you!"}, {"k": "taunt", "t": "আমগো বরিশালের ইলিশ খাইয়া আইছি, তোমারে গিল্যা খামু!", "e": "I’ve eaten our Barishal hilsa, now I’ll swallow you whole!"}, {"k": "taunt", "t": "কী কও? আরেকবার কও দেহি!", "e": "What did you say? Say it again, let me see!"}, {"k": "taunt", "t": "পলাও ক্যান ব্যাডা? খাড়াও না!", "e": "Why run, man? Just stand still!"}, {"k": "taunt", "t": "আমগো ভাতে ইলিশ নাই, তাই মেজাজ গরম!", "e": "No hilsa with our rice, so my mood is hot!"}, {"k": "atk", "t": "হুঁ!", "e": ""}, {"k": "atk", "t": "নে!", "e": ""}, {"k": "atk", "t": "ধর!", "e": ""}, {"k": "hurt", "t": "আউ!", "e": ""}, {"k": "hurt", "t": "উফ!", "e": ""}, {"k": "hurt", "t": "আহ!", "e": ""}, {"k": "big", "t": "ওরে বাবা!", "e": ""}, {"k": "big", "t": "মাগো!", "e": ""}, {"k": "blk", "t": "না না!", "e": ""}, {"k": "sp", "t": "এইবার দেখ!", "e": ""}, {"k": "ko", "t": "আর পারি না!", "e": ""}]}, "nk": {"bn": "নোয়াখাইল্লা", "en": "Noakhailla", "lines": [{"k": "taunt", "t": "আঁই তরে আইজ ভর্তা গরিমু, বুঝছনি?", "e": "I’ll make bhorta of you today, got it?"}, {"k": "taunt", "t": "ভাত খাইছনি? আগে খাও, তারপর মাইর খাইবা!", "e": "Have you eaten? Eat first, then take a beating!"}, {"k": "taunt", "t": "লাইনে খাড়া, নইলে আঁই ধইরা মারিমু!", "e": "Stand in line, or I’ll catch and beat you!"}, {"k": "taunt", "t": "এইডা ট্রেলার, আসল ছবি আঁই দেখামু!", "e": "That’s the trailer, I’ll show you the real film!"}, {"k": "taunt", "t": "তুই নি আঁইর লগে পারবি?", "e": "Do you think you can handle me?"}, {"k": "atk", "t": "হুঁ!", "e": ""}, {"k": "atk", "t": "নে!", "e": ""}, {"k": "atk", "t": "ধর!", "e": ""}, {"k": "hurt", "t": "আউ!", "e": ""}, {"k": "hurt", "t": "উফ!", "e": ""}, {"k": "hurt", "t": "আহ!", "e": ""}, {"k": "big", "t": "ওরে বাবা!", "e": ""}, {"k": "big", "t": "মাগো!", "e": ""}, {"k": "blk", "t": "না না!", "e": ""}, {"k": "sp", "t": "এইবার দেখ!", "e": ""}, {"k": "ko", "t": "আর পারি না!", "e": ""}]}};
+let acc=null,clips=[],cur=null,tm=null;
+const $=i=>document.getElementById(i),enc=new TextEncoder();
+function ext(t){t=(t||'').toLowerCase();return t.includes('mp4')||t.includes('m4a')||t.includes('aac')?'m4a':t.includes('ogg')?'ogg':t.includes('wav')?'wav':t.includes('mpeg')||t.includes('mp3')?'mp3':'webm'}
+function msg(t,bad){const m=$('ms');m.textContent=t;m.className='msg'+(bad?' err':'')}
+Object.keys(DATA).forEach(a=>{const b=document.createElement('button');b.className='btn';b.dataset.a=a;const d=DATA[a];b.append(d.bn);const s=document.createElement('small');s.textContent=d.en;b.append(s);b.onclick=()=>pick(a);$('pk').append(b)});
+function pick(a){if(cur)return;acc=a;clips=[];document.querySelectorAll('#pk .btn').forEach(b=>b.classList.toggle('on',b.dataset.a==a));$('work').style.display='block';draw();upd()}
+function draw(){const box=$('ls');box.textContent='';DATA[acc].lines.forEach((l,i)=>{const c=document.createElement('div');c.className='card';c.id='c'+i;
+ const tag=document.createElement('span');tag.className='tag';tag.textContent=(i+1)+'. '+KIND[l.k][0]+' · '+KIND[l.k][1];
+ const t=document.createElement('div');t.className='t';t.textContent=l.t;c.append(tag,t);
+ if(l.e){const e=document.createElement('div');e.className='e';e.textContent=l.e;c.append(e)}
+ const ctl=document.createElement('div');ctl.className='ctl';
+ const rb=document.createElement('button');rb.className='btn rec';rb.textContent='● রেকর্ড';rb.onclick=()=>toggle(i,rb);
+ const fb=document.createElement('label');fb.className='btn';fb.textContent='ফোনের রেকর্ডার';const fi=document.createElement('input');fi.type='file';fi.accept='audio/*';fi.setAttribute('capture','microphone');fi.style.display='none';fi.onchange=()=>{const f=fi.files[0];if(f)setClip(i,f,ext(f.type||f.name))};fb.append(fi);
+ const au=document.createElement('audio');au.controls=true;au.style.display='none';au.id='a'+i;
+ ctl.append(rb,fb,au);c.append(ctl);box.append(c)})}
+async function toggle(i,btn){if(cur){if(cur.i==i)cur.mr.stop();return}
+ if(!$('cs').checked){msg('আগে সম্মতির বাক্সে টিক দিন। · Please tick the consent box first.',1);return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+  const mt=window.MediaRecorder?['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'':'';
+  const mr=new MediaRecorder(st,mt?{mimeType:mt}:{}),ch=[];
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearTimeout(tm);const type=mr.mimeType||mt||'audio/webm';cur=null;btn.textContent=clips[i]?'↺ আবার':'● রেকর্ড';if(ch.length)setClip(i,new Blob(ch,{type}),ext(type))};
+  cur={mr,i};mr.start();btn.textContent='■ থামুন';msg('রেকর্ড হচ্ছে… বলুন! · Recording… speak now!');tm=setTimeout(()=>mr.state=='recording'&&mr.stop(),7000)
+ }catch(e){msg('মাইক চালু করা গেল না। "ফোনের রেকর্ডার" বাটন ব্যবহার করুন। · Microphone is blocked here. Use the “ফোনের রেকর্ডার” button instead.',1)}}
+function setClip(i,blob,x){clips[i]={blob,ext:x};const a=$('a'+i);if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(blob);a.style.display='';$('c'+i).classList.add('done');const rb=$('c'+i).querySelector('.rec');rb.textContent='↺ আবার';msg('');upd()}
+function upd(){const n=clips.filter(Boolean).length,t=DATA[acc].lines.length;$('pr').style.width=(100*n/t)+'%';$('cnt').textContent=n+' / '+t+' রেকর্ড হয়েছে · recorded';$('snd').disabled=$('zp').disabled=n==0}
+function files(){return clips.map((c,i)=>c&&new File([c.blob],acc+'_'+String(i+1).padStart(2,'0')+'.'+c.ext,{type:c.blob.type||'audio/webm'})).filter(Boolean)}
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return (~c)>>>0};
+function zip(fs){const parts=[],cen=[];let off=0;
+ for(const f of fs){const nm=enc.encode(f.name),c=crc(f.data),n=f.data.length,h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,n,true);h.setUint32(22,n,true);h.setUint16(26,nm.length,true);
+  parts.push(h.buffer,nm,f.data);
+  const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x0800,true);d.setUint16(14,0x21,true);d.setUint32(16,c,true);d.setUint32(20,n,true);d.setUint32(24,n,true);d.setUint16(28,nm.length,true);d.setUint32(42,off,true);cen.push(d.buffer,nm);off+=30+nm.length+n}
+ const cl=cen.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
+async function saveZip(){try{const fl=files(),fs=[];for(const f of fl)fs.push({name:f.name,data:new Uint8Array(await f.arrayBuffer())});
+  const L=DATA[acc].lines,info='Dhaka Dine & Dash voice clips\naccent: '+acc+' ('+DATA[acc].en+')\nname: '+($('nm').value||'-')+'\nconsent: yes\n\n'+clips.map((c,i)=>c?String(i+1).padStart(2,'0')+'\t'+L[i].k+'\t'+L[i].t:'').filter(Boolean).join('\n')+'\n';
+  fs.push({name:'lines.txt',data:enc.encode(info)});const z=zip(fs);
+  const dl=window.claude&&claude.use?await claude.use('downloads'):null;
+  if(!dl){msg('এখানে সেভ করা যাচ্ছে না। পাতাটি অন্য ব্রাউজারে খুলুন। · Saving is not available here. Try opening this page in another browser.',1);return}
+  await dl.save({filename:'voices_'+acc+'.zip',data:z});msg('সেভ হয়েছে! এবার ZIP ফাইলটি হোয়াটসঅ্যাপে পাঠিয়ে দিন। · Saved! Now send the ZIP on WhatsApp.')
+ }catch(e){msg((e&&e.code=='declined')?'সেভ বাতিল হয়েছে। · Save cancelled.':'সেভ হয়নি, আবার চেষ্টা করুন। · Could not save, please try again.',1)}}
+$('zp').onclick=saveZip;
+$('snd').onclick=async()=>{const fl=files();if(!fl.length)return;
+ try{if(navigator.canShare&&navigator.canShare({files:fl})){await navigator.share({files:fl,title:'Dhaka Dine & Dash voices',text:'ভয়েস রেকর্ডিং · '+DATA[acc].bn+(($('nm').value)?' · '+$('nm').value:'')});msg('ধন্যবাদ! · Thank you!');return}}catch(e){if(e&&e.name=='AbortError')return}
+ await saveZip()};
+</script></body></html>
