@@ -33,18 +33,24 @@ label.c{display:flex;gap:8px;align-items:flex-start;margin:10px 0}input[type=tex
 <div class="row" id="pk"></div>
 <div id="work">
  <label class="c"><input type="checkbox" id="cs"><span>আমি নিজের ইচ্ছায় এই রেকর্ডিং দিচ্ছি এবং Dhaka Dine &amp; Dash গেমে এটি ব্যবহারের অনুমতি দিচ্ছি।<br><small class="mu">I give these recordings willingly and allow them to be used in the Dhaka Dine &amp; Dash game.</small></span></label>
- <input type="text" id="nm" maxlength="40" placeholder="নাম (ক্রেডিটের জন্য, ঐচ্ছিক) · Name for credit (optional)">
+ <input type="text" id="nm" maxlength="40" placeholder="আপনার নাম (আবশ্যক, ফাইলের নামে থাকবে) · Your name (required)">
  <p><b>২) প্রতিটি লাইন রেকর্ড করুন · Record each line</b></p>
  <p class="mu">বাক্যটা আপনার এলাকার মতো করে বদলে নিতে পারেন। প্রতিটি ৩–৫ সেকেন্ড, নিজে থেকে ৭ সেকেন্ডে থামবে। শান্ত জায়গায় বলুন।<br>Feel free to change the words to how you would really say it. 3 to 5 seconds each; it stops by itself at 7 seconds.</p>
  <div class="bar"><i id="pr"></i></div><p class="mu" id="cnt"></p>
  <div id="ls"></div>
  <p><b>৩) পাঠিয়ে দিন · Send them</b></p>
- <div class="ctl"><button class="btn main" id="snd" disabled>সব পাঠান (শেয়ার)<br><small>Share all</small></button><button class="btn" id="zp" disabled>ZIP সেভ করুন<br><small>Save as ZIP</small></button></div>
+ <p class="mu" id="upn" style="display:none">“সরাসরি পাঠান” চাপলে আপনার রেকর্ডিং সরাসরি গেমের মালিকের কাছে চলে যাবে। · The “Send directly” button uploads your clips straight to the game owner.</p>
+ <div class="ctl"><button class="btn main" id="up" disabled style="display:none">সরাসরি পাঠান<br><small>Send directly</small></button><button class="btn main" id="snd" disabled>সব পাঠান (শেয়ার)<br><small>Share all</small></button><button class="btn" id="zp" disabled>ZIP সেভ করুন<br><small>Save as ZIP</small></button></div>
  <p class="msg" id="ms"></p>
+ <p class="mu" id="dvl" style="display:none">সব উপায় না চললে ZIP বানিয়ে এই ফোল্ডারে দিন: <a id="dva" target="_blank" rel="noopener">Drive folder</a><br>If nothing else works, save the ZIP and add it to this folder.</p>
  <p class="mu">শেয়ার মেনুতে হোয়াটসঅ্যাপ বা মেসেঞ্জার বেছে ফাইলগুলো পাঠিয়ে দিন। শেয়ার না চললে ZIP সেভ করে সেটি পাঠান। পাঠানোর আগে পাতাটি বন্ধ করবেন না।<br>Pick WhatsApp or Messenger in the share menu. If sharing does not work, save the ZIP and send that. Do not close this page before sending.</p>
 </div>
 </main>
 <script>
+const UPLOAD_URL='https://script.google.com/macros/s/AKfycbzc0Hha3Yp6HwJAOD_4RrAFnMWGamgfc1D_cPE1v1uoaFgVSPx-hLN1WK9sYtT-WXsmlA/exec';
+/* Paste your Google Apps Script web app URL between the quotes to turn on direct upload */
+/* Drive folder where everything is collected (shown as a fallback link) */
+const DRIVE_LINK='https://drive.google.com/drive/folders/15iSTTJwyTnjqHxeTRPLXC7oQ2_uFO_3M';
 const KIND={"taunt": ["ডায়ালগ", "Taunt"], "atk": ["মার দেওয়ার সময় চিৎকার", "Attack shout"], "hurt": ["মার খেলে", "Hurt cry"], "big": ["জোর মার খেলে", "Big-hit scream"], "blk": ["ঠেকানোর সময়", "Block"], "sp": ["বিশেষ মার", "Special move"], "ko": ["হেরে গেলে", "Knocked out"]},DATA={"dh": {"bn": "ঢাকাইয়া", "en": "Dhakaiya", "lines": [{"k": "taunt", "t": "আজকে তোরে মুরগির ভর্তা বানামু!", "e": "Today I’ll make chicken bhorta out of you!"}, {"k": "taunt", "t": "তোর খায়নের সানডে মানডে ক্লোজ কইরা দিমু!", "e": "I’ll close your eating, Sunday and Monday both!"}, {"k": "taunt", "t": "ম্যাগনা খায়ন কি তোরে বাপে দিবো?", "e": "Think your dad will hand you free food?"}, {"k": "taunt", "t": "কী কইলি? আবার কইয়া দেখ!", "e": "What did you say? Say it again!"}, {"k": "taunt", "t": "আইজকা তোর বিরিয়ানিতে আলু নাই!", "e": "No potato in your biryani today!"}, {"k": "atk", "t": "হুঁ!", "e": ""}, {"k": "atk", "t": "নে!", "e": ""}, {"k": "atk", "t": "ধর!", "e": ""}, {"k": "hurt", "t": "আউ!", "e": ""}, {"k": "hurt", "t": "উফ!", "e": ""}, {"k": "hurt", "t": "আহ!", "e": ""}, {"k": "big", "t": "ওরে বাবা!", "e": ""}, {"k": "big", "t": "মাগো!", "e": ""}, {"k": "blk", "t": "না না!", "e": ""}, {"k": "sp", "t": "এইবার দেখ!", "e": ""}, {"k": "ko", "t": "আর পারি না!", "e": ""}]}, "br": {"bn": "বরিশাইল্লা", "en": "Barishailla", "lines": [{"k": "taunt", "t": "ইডা কিডা ভাই? আইজ তোমারে ভর্তা করুম!", "e": "Who’s this guy? Today I’ll make bhorta of you!"}, {"k": "taunt", "t": "আমগো বরিশালের ইলিশ খাইয়া আইছি, তোমারে গিল্যা খামু!", "e": "I’ve eaten our Barishal hilsa, now I’ll swallow you whole!"}, {"k": "taunt", "t": "কী কও? আরেকবার কও দেহি!", "e": "What did you say? Say it again, let me see!"}, {"k": "taunt", "t": "পলাও ক্যান ব্যাডা? খাড়াও না!", "e": "Why run, man? Just stand still!"}, {"k": "taunt", "t": "আমগো ভাতে ইলিশ নাই, তাই মেজাজ গরম!", "e": "No hilsa with our rice, so my mood is hot!"}, {"k": "atk", "t": "হুঁ!", "e": ""}, {"k": "atk", "t": "নে!", "e": ""}, {"k": "atk", "t": "ধর!", "e": ""}, {"k": "hurt", "t": "আউ!", "e": ""}, {"k": "hurt", "t": "উফ!", "e": ""}, {"k": "hurt", "t": "আহ!", "e": ""}, {"k": "big", "t": "ওরে বাবা!", "e": ""}, {"k": "big", "t": "মাগো!", "e": ""}, {"k": "blk", "t": "না না!", "e": ""}, {"k": "sp", "t": "এইবার দেখ!", "e": ""}, {"k": "ko", "t": "আর পারি না!", "e": ""}]}, "nk": {"bn": "নোয়াখাইল্লা", "en": "Noakhailla", "lines": [{"k": "taunt", "t": "আঁই তরে আইজ ভর্তা গরিমু, বুঝছনি?", "e": "I’ll make bhorta of you today, got it?"}, {"k": "taunt", "t": "ভাত খাইছনি? আগে খাও, তারপর মাইর খাইবা!", "e": "Have you eaten? Eat first, then take a beating!"}, {"k": "taunt", "t": "লাইনে খাড়া, নইলে আঁই ধইরা মারিমু!", "e": "Stand in line, or I’ll catch and beat you!"}, {"k": "taunt", "t": "এইডা ট্রেলার, আসল ছবি আঁই দেখামু!", "e": "That’s the trailer, I’ll show you the real film!"}, {"k": "taunt", "t": "তুই নি আঁইর লগে পারবি?", "e": "Do you think you can handle me?"}, {"k": "atk", "t": "হুঁ!", "e": ""}, {"k": "atk", "t": "নে!", "e": ""}, {"k": "atk", "t": "ধর!", "e": ""}, {"k": "hurt", "t": "আউ!", "e": ""}, {"k": "hurt", "t": "উফ!", "e": ""}, {"k": "hurt", "t": "আহ!", "e": ""}, {"k": "big", "t": "ওরে বাবা!", "e": ""}, {"k": "big", "t": "মাগো!", "e": ""}, {"k": "blk", "t": "না না!", "e": ""}, {"k": "sp", "t": "এইবার দেখ!", "e": ""}, {"k": "ko", "t": "আর পারি না!", "e": ""}]}};
 let acc=null,clips=[],cur=null,tm=null;
 const $=i=>document.getElementById(i),enc=new TextEncoder();
@@ -62,6 +68,7 @@ function draw(){const box=$('ls');box.textContent='';DATA[acc].lines.forEach((l,
  const au=document.createElement('audio');au.controls=true;au.style.display='none';au.id='a'+i;
  ctl.append(rb,fb,au);c.append(ctl);box.append(c)})}
 async function toggle(i,btn){if(cur){if(cur.i==i)cur.mr.stop();return}
+ if(needName())return;
  if(!$('cs').checked){msg('আগে সম্মতির বাক্সে টিক দিন। · Please tick the consent box first.',1);return}
  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
   const mt=window.MediaRecorder?['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'':'';
@@ -71,8 +78,11 @@ async function toggle(i,btn){if(cur){if(cur.i==i)cur.mr.stop();return}
   cur={mr,i};mr.start();btn.textContent='■ থামুন';msg('রেকর্ড হচ্ছে… বলুন! · Recording… speak now!');tm=setTimeout(()=>mr.state=='recording'&&mr.stop(),7000)
  }catch(e){msg('মাইক চালু করা গেল না। "ফোনের রেকর্ডার" বাটন ব্যবহার করুন। · Microphone is blocked here. Use the “ফোনের রেকর্ডার” button instead.',1)}}
 function setClip(i,blob,x){clips[i]={blob,ext:x};const a=$('a'+i);if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(blob);a.style.display='';$('c'+i).classList.add('done');const rb=$('c'+i).querySelector('.rec');rb.textContent='↺ আবার';msg('');upd()}
-function upd(){const n=clips.filter(Boolean).length,t=DATA[acc].lines.length;$('pr').style.width=(100*n/t)+'%';$('cnt').textContent=n+' / '+t+' রেকর্ড হয়েছে · recorded';$('snd').disabled=$('zp').disabled=n==0}
-function files(){return clips.map((c,i)=>c&&new File([c.blob],acc+'_'+String(i+1).padStart(2,'0')+'.'+c.ext,{type:c.blob.type||'audio/webm'})).filter(Boolean)}
+function upd(){const n=clips.filter(Boolean).length,t=DATA[acc].lines.length;$('pr').style.width=(100*n/t)+'%';$('cnt').textContent=n+' / '+t+' রেকর্ড হয়েছে · recorded';$('snd').disabled=$('zp').disabled=$('up').disabled=n==0}
+const who=()=>($('nm').value||'').trim();
+const slug=()=>who().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,20)||'anon';
+const needName=()=>{if(who())return false;msg('আগে উপরে আপনার নাম লিখুন। · Please type your name first.',1);$('nm').focus();return true};
+function files(){return clips.map((c,i)=>c&&new File([c.blob],acc+'_'+String(i+1).padStart(2,'0')+'_'+slug()+'.'+c.ext,{type:c.blob.type||'audio/webm'})).filter(Boolean)}
 const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return (~c)>>>0};
 function zip(fs){const parts=[],cen=[];let off=0;
@@ -82,15 +92,25 @@ function zip(fs){const parts=[],cen=[];let off=0;
   const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x0800,true);d.setUint16(14,0x21,true);d.setUint32(16,c,true);d.setUint32(20,n,true);d.setUint32(24,n,true);d.setUint16(28,nm.length,true);d.setUint32(42,off,true);cen.push(d.buffer,nm);off+=30+nm.length+n}
  const cl=cen.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
  return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
-async function saveZip(){try{const fl=files(),fs=[];for(const f of fl)fs.push({name:f.name,data:new Uint8Array(await f.arrayBuffer())});
+async function saveZip(){if(needName())return;try{const fl=files(),fs=[];for(const f of fl)fs.push({name:f.name,data:new Uint8Array(await f.arrayBuffer())});
   const L=DATA[acc].lines,info='Dhaka Dine & Dash voice clips\naccent: '+acc+' ('+DATA[acc].en+')\nname: '+($('nm').value||'-')+'\nconsent: yes\n\n'+clips.map((c,i)=>c?String(i+1).padStart(2,'0')+'\t'+L[i].k+'\t'+L[i].t:'').filter(Boolean).join('\n')+'\n';
   fs.push({name:'lines.txt',data:enc.encode(info)});const z=zip(fs);
   const dl=window.claude&&claude.use?await claude.use('downloads'):null;
   if(!dl){msg('এখানে সেভ করা যাচ্ছে না। পাতাটি অন্য ব্রাউজারে খুলুন। · Saving is not available here. Try opening this page in another browser.',1);return}
   await dl.save({filename:'voices_'+acc+'.zip',data:z});msg('সেভ হয়েছে! এবার ZIP ফাইলটি হোয়াটসঅ্যাপে পাঠিয়ে দিন। · Saved! Now send the ZIP on WhatsApp.')
  }catch(e){msg((e&&e.code=='declined')?'সেভ বাতিল হয়েছে। · Save cancelled.':'সেভ হয়নি, আবার চেষ্টা করুন। · Could not save, please try again.',1)}}
+if(UPLOAD_URL){$('up').style.display='';$('upn').style.display='';$('snd').classList.remove('main')}
+async function uploadAll(){if(needName())return;const fl=files();if(!fl.length)return;if(!$('cs').checked){msg('আগে সম্মতির বাক্সে টিক দিন। · Please tick the consent box first.',1);return}
+ const L=DATA[acc].lines;let ok=0;$('up').disabled=true;
+ for(const f of fl){const idx=parseInt(f.name.split('_')[1],10)-1;
+  const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(f)});
+  try{await fetch(UPLOAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accent:acc,name:$('nm').value||'',index:idx+1,kind:L[idx].k,text:L[idx].t,filename:f.name,mime:f.type||'audio/webm',data})});ok++;msg('আপলোড হচ্ছে… '+ok+' / '+fl.length+' · Uploading…')}
+  catch(e){msg('আপলোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা “সব পাঠান” ব্যবহার করুন। · Upload failed. Check your connection and try again, or use Share.',1);$('up').disabled=false;return}}
+ $('up').disabled=false;msg('ধন্যবাদ! সব রেকর্ডিং পৌঁছে গেছে। · Thank you! All clips were sent.')}
+$('up').onclick=uploadAll;
+if(DRIVE_LINK){$('dva').href=DRIVE_LINK;$('dvl').style.display=''}
 $('zp').onclick=saveZip;
-$('snd').onclick=async()=>{const fl=files();if(!fl.length)return;
+$('snd').onclick=async()=>{if(needName())return;const fl=files();if(!fl.length)return;
  try{if(navigator.canShare&&navigator.canShare({files:fl})){await navigator.share({files:fl,title:'Dhaka Dine & Dash voices',text:'ভয়েস রেকর্ডিং · '+DATA[acc].bn+(($('nm').value)?' · '+$('nm').value:'')});msg('ধন্যবাদ! · Thank you!');return}}catch(e){if(e&&e.name=='AbortError')return}
  await saveZip()};
 </script></body></html>
